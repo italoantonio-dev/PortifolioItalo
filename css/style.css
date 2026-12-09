@@ -54,3 +54,8 @@
 .privacy-back{display:inline-flex;margin-top:26px;color:var(--mint);font-size:.82rem}
 @media(max-width:900px){.contact-inner{grid-template-columns:1fr;gap:32px}.contact-copy{max-width:680px}.contact-panel{max-width:none}}
 @media(max-width:680px){.contact-panel{padding:18px}.form-grid{grid-template-columns:1fr}.form-field-full{grid-column:auto}.form-submit{width:100%;justify-content:center}.footer-inner .footer-privacy{order:2}}
+
+/* Repository links for engineering cases */
+.project-actions{margin-top:17px}
+.project-actions a{display:inline-flex;align-items:center;gap:13px;color:var(--mint);font:600 .72rem var(--display);text-decoration:none;border-bottom:1px solid rgba(185,237,199,.32);padding-bottom:5px;transition:color .2s,border-color .2s}
+.project-actions a:hover{color:var(--emerald);border-color:var(--emerald)}
