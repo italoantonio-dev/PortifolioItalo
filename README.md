@@ -16,7 +16,6 @@ Applied AI Engineering / Portfolio. O posicionamento descreve uma direção prof
 - Títulos: Manrope / Space Grotesk
 - Texto: Inter
 - Código: JetBrains Mono
-- Linguagem visual: grafite, vidro translúcido, luz de produto, composições assimétricas e diagramas técnicos.
 
 ## Projetos apresentados
 
@@ -27,6 +26,18 @@ Applied AI Engineering / Portfolio. O posicionamento descreve uma direção prof
 5. Multi-Agent Platform — arquitetura e prototipação de orquestração, responsabilidades e permissões.
 6. Self-Hosted AI Infrastructure — laboratório pessoal com Linux, containers, VMs e acesso remoto; não é serviço de produção.
 
+## Portfolio Intelligence — Fase 1
+
+Esta branch acrescenta um formulário de contato com consentimento explícito e uma API FastAPI preparada para persistir leads em PostgreSQL. Redis aplica limitação temporária de envios; o identificador técnico derivado do IP não é gravado no PostgreSQL.
+
+- A API não está publicada nesta fase.
+- A URL da API permanece vazia no metadado portfolio-api-url do HTML. O formulário informa que o envio online ainda está em preparação e oferece o e-mail direto.
+- O serviço Docker não publica portas no host e mantém API, PostgreSQL e Redis em uma rede interna.
+- Não há analytics, cookies de marketing ou rastreamento de visitantes nesta fase.
+- Antes de ativar a captação pública: definir domínio e TLS, integrar um proxy reverso aprovado, configurar backup externo automatizado e testar restauração.
+
+Veja backend/README.md e privacy.html.
+
 ## Princípios de publicação
 
 - Não publicar credenciais, tokens, mensagens privadas, dados de clientes ou código corporativo.
@@ -35,10 +46,16 @@ Applied AI Engineering / Portfolio. O posicionamento descreve uma direção prof
 - Não declarar segurança, RLS ou isolamento como comprovados sem teste no ambiente correspondente.
 - Informar estágio, evidência, limitações e próximos passos em cada case.
 
-## Executar localmente
+## Executar o site localmente
 
 Abra index.html no navegador ou use Live Server. As fontes Google Fonts são carregadas pela internet; existem fontes alternativas.
 
-## Publicação
+## Executar a API localmente
 
-A branch prova-final-desenvolvimento-web é uma área de revisão. A branch main e a página pública atual devem permanecer intactas até revisão visual, validação dos links e aprovação do conteúdo.
+Siga as instruções em backend/README.md. Nunca versionar o arquivo backend/.env.
+
+## Branches e publicação
+
+- main: versão pública do GitHub Pages.
+- feature/portfolio-intelligence-v1: formulário e serviço de captação em revisão.
+- Esta branch não deve ser mesclada até revisão visual, execução dos testes e decisão sobre a exposição pública da API.

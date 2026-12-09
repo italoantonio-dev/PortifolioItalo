@@ -8,6 +8,7 @@
   <meta property="og:title" content="Ítalo Antonio | Applied AI Engineering">
   <meta property="og:description" content="Engenharia aplicada de IA: agentes, MCP, sistemas empresariais, dados e automação.">
   <meta property="og:type" content="website">
+  <meta name="portfolio-api-url" content="">
   <title>Ítalo Antonio — Applied AI Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +63,7 @@
             <div class="stack-list"><span>Python</span><span>FastMCP</span><span>PostgreSQL</span><span>RLS</span></div>
             <div class="evidence"><strong>34</strong><span>testes aprovados</span><i>2 testes DEV opcionais ignorados</i></div>
             <p class="scope-note">Escopo da evidência: testes unitários com repositório em memória. RLS em banco ativo não está comprovado por essa suíte.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/agent-memory-mcp" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
         <article class="project-card">
@@ -72,6 +74,7 @@
             <div class="stack-list"><span>MCP</span><span>Python</span><span>SQL</span><span>ERP</span></div>
             <div class="evidence"><strong>11</strong><span>testes históricos aprovados</span></div>
             <p class="scope-note">Não conectado a ambiente produtivo. Nenhuma alteração é executada automaticamente.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/enterprise-erp-mcp" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
         <article class="project-card">
@@ -81,6 +84,7 @@
             <h3>ITAVEM First Agent</h3><p>Experimentos com agentes, ferramentas e fluxos de execução. O foco é entender como transformar uma solicitação em etapas verificáveis.</p>
             <div class="stack-list"><span>LLM</span><span>Tools</span><span>Python</span><span>Workflow</span></div>
             <p class="scope-note">Projeto experimental. Capacidades e integrações serão documentadas conforme forem validadas.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/itavem-first-agent-portfolio" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
         <article class="project-card">
@@ -90,6 +94,7 @@
             <h3>Email Intelligence MCP</h3><p>Pipeline para transformar mensagens em informação estruturada, com classificação, checkpoints e tratamento sanitizado de conteúdo sensível.</p>
             <div class="stack-list"><span>IMAP</span><span>MCP</span><span>Python</span><span>Data Pipeline</span></div>
             <p class="scope-note">Demonstrações públicas usarão dados sintéticos. Mensagens, credenciais e dados privados não serão publicados.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/email-intelligence-mcp" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
         <article class="project-card">
@@ -99,6 +104,7 @@
             <h3>Multi-Agent Platform</h3><p>Estudo de orquestração com responsabilidades, fronteiras e permissões. A proposta é tornar explícito quem pode fazer o quê e em quais condições.</p>
             <div class="stack-list"><span>Agents</span><span>Orchestration</span><span>Permissions</span></div>
             <p class="scope-note">Arquitetura e prototipação. Não apresentada como plataforma de produção.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/multi-agent-platform" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
         <article class="project-card">
@@ -108,6 +114,7 @@
             <h3>Self-Hosted AI Infrastructure</h3><p>Ambiente pessoal para executar e testar serviços e agentes, com Linux, containers, máquinas virtuais, acesso remoto e isolamento operacional.</p>
             <div class="stack-list"><span>Linux</span><span>Docker</span><span>VMs</span><span>Tailscale</span></div>
             <p class="scope-note">Laboratório pessoal. Não representa serviço gerenciado nem infraestrutura de cliente.</p>
+            <div class="project-actions"><a href="https://github.com/italoantonio-dev/self-hosted-ai-infrastructure" target="_blank" rel="noopener noreferrer">Abrir repositório <span>↗</span></a></div>
           </div>
         </article>
       </div>
@@ -147,11 +154,58 @@
 
   <section class="contact-section" id="contact">
     <div class="shell contact-inner">
-      <div><p class="eyebrow">05 / CONTACT</p><h2>Vamos conversar sobre<br><em>IA aplicada?</em></h2><p>Aberto a oportunidades em Applied AI Engineering, AI Solutions Engineering e integração de agentes com sistemas empresariais.</p></div>
-      <div class="contact-links"><a href="https://www.linkedin.com/in/italo-ti/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/italoantonio-dev" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:italo.ant.mg@gmail.com">E-mail <span>↗</span></a></div>
+      <div class="contact-copy">
+        <p class="eyebrow">05 / CONTACT</p>
+        <h2>Vamos conversar sobre<br><em>IA aplicada?</em></h2>
+        <p>Aberto a oportunidades em Applied AI Engineering, AI Solutions Engineering e integração de agentes com sistemas empresariais.</p>
+        <p class="contact-note">Conte um pouco sobre a oportunidade, o projeto ou o desafio. Vou usar seus dados somente para responder a esta solicitação.</p>
+      </div>
+      <div class="contact-panel">
+        <form class="lead-form" id="lead-form" novalidate>
+          <div class="form-grid">
+            <label class="form-field">Nome completo
+              <input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+            </label>
+            <label class="form-field">E-mail
+              <input name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label class="form-field">Empresa <span>(opcional)</span>
+              <input name="company" type="text" autocomplete="organization" maxlength="120">
+            </label>
+            <label class="form-field">Cargo <span>(opcional)</span>
+              <input name="role" type="text" autocomplete="organization-title" maxlength="80">
+            </label>
+            <label class="form-field form-field-full">Assunto
+              <select name="interest" required>
+                <option value="opportunity">Oportunidade profissional</option>
+                <option value="project">Projeto ou consultoria</option>
+                <option value="technical">Conversa técnica / colaboração</option>
+                <option value="other">Outro assunto</option>
+              </select>
+            </label>
+            <label class="form-field form-field-full">Mensagem
+              <textarea name="message" rows="4" minlength="10" maxlength="2000" required placeholder="Descreva brevemente como podemos conversar."></textarea>
+            </label>
+          </div>
+          <div class="form-honeypot" aria-hidden="true">
+            <label>Deixe este campo vazio<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label class="consent-row">
+            <input name="privacy_consent" type="checkbox" required>
+            <span>Autorizo o uso dos dados informados para receber uma resposta sobre esta solicitação. Li o <a href="privacy.html" target="_blank" rel="noopener noreferrer">aviso de privacidade</a>.</span>
+          </label>
+          <button class="button button-primary form-submit" type="submit">Enviar mensagem <span>↗</span></button>
+          <p class="form-status" id="lead-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/italo-ti/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/italoantonio-dev" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+          <a href="mailto:italo.ant.mg@gmail.com">E-mail direto <span>↗</span></a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="shell footer-inner"><span>ITALO ANTONIO<span class="emerald">.</span></span><span class="mono">APPLIED AI ENGINEERING / PORTFOLIO</span><span>© <span id="year">2026</span></span></div></footer>
+<footer class="site-footer"><div class="shell footer-inner"><span>ITALO ANTONIO<span class="emerald">.</span></span><span class="mono">APPLIED AI ENGINEERING / PORTFOLIO</span><a class="footer-privacy" href="privacy.html">Privacidade</a><span>© <span id="year">2026</span></span></div></footer>
 </body>
 </html>

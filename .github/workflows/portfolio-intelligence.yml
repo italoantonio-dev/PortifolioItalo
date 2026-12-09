@@ -1,0 +1,50 @@
+name: Portfolio Intelligence checks
+
+on:
+  push:
+    branches:
+      - feature/portfolio-intelligence-v1
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install API dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Compile Python
+        working-directory: backend
+        run: python -m compileall -q app
+
+      - name: Run API validation tests
+        working-directory: backend
+        run: pytest -q
+
+      - name: Validate Docker Compose configuration
+        working-directory: backend
+        run: docker compose --env-file .env.example -f compose.yaml config --quiet
+
+      - name: Check frontend JavaScript syntax
+        run: node --check js/main.js
