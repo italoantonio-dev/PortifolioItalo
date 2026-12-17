@@ -211,6 +211,7 @@
           <span id="remainingWrap">Faltam <b id="remaining">—</b></span>
           <span>Depois: <b id="nextBlock">—</b></span>
         </div>
+        <p id="liveLine" style="margin:10px 0 0;font-weight:600"></p>
         <div class="progress" aria-hidden="true">
           <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
           <div class="progress-label"><span id="progressStart">—</span><span id="progressPct"></span><span id="progressEnd">—</span></div>
@@ -687,9 +688,18 @@ closeScript;
     fetch("https://wp.italoantonio.com.br/wp-json/itavem/v1/agenda", {cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
-        if(!d || !d.focus) return;
+        if(!d) return;
+        function hhmm(iso){
+          if(!iso) return "";
+          return new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso));
+        }
+        var parts = [];
+        if(d.focus) parts.push("Agora: " + String(d.focus).toLowerCase() + (d.focusUntil ? ", até " + hhmm(d.focusUntil) : ""));
+        if(d.nextEvent && d.nextEventAt) parts.push("Depois: " + String(d.nextEvent).toLowerCase() + " às " + hhmm(d.nextEventAt));
+        document.getElementById("liveLine").textContent = parts.join(" · ");
+        if(!d.focus) return;
         var phrase = String(d.focus).toLowerCase();
-        var match = FOCUSES.filter(function(f){ return f.phrase === phrase; })[0];
+        var match = FOCUSES.filter(function(f){ return phrase.indexOf(f.id) !== -1 || f.phrase === phrase; })[0];
         if(match && match !== focus){ focus = match; render(); }
       })
       .catch(function(){});
