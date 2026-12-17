@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Agenda pública de Italo Antonio: onde ele está no dia — trabalho com ERP, faculdade de ADS e fora de expediente." />
+<link rel="icon" href="data:," />
+<title>Agenda pública — Italo Antonio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --mint:#B9EDC7; --carbon:#101412; --ivory:#F2F1EB; --forest:#103D2B; --emerald:#24C875;
+    --bg:var(--ivory); --surface:#FFFFFF; --surface-2:#E9EDE4; --ink:var(--carbon);
+    --muted:#4B5750; --line:#D8DDD2; --accent:var(--forest); --accent-ink:#FFFFFF;
+    --hero-bg:var(--forest); --hero-ink:#F4F7F0; --hero-muted:#C9DCCB;
+    --chip-bg:#E4F3E6; --chip-ink:var(--forest);
+    --shadow:0 18px 44px rgba(16,61,43,.14);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:var(--carbon); --surface:#171D19; --surface-2:#1E2620; --ink:#EFF3EA;
+      --muted:#A9B7AC; --line:#2A342C; --accent:var(--mint); --accent-ink:var(--carbon);
+      --hero-bg:#0C2E20; --hero-ink:#F4F7F0; --hero-muted:#BCD4BE;
+      --chip-bg:#1D3325; --chip-ink:var(--mint);
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pulse{animation:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* topo */
+  .topbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:6px 2px 18px}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.02em;font-size:1rem}
+  .brand span{color:var(--muted);font-weight:500}
+  .clock{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+  .clock strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:1.02rem}
+  .pulse{width:10px;height:10px;border-radius:50%;background:var(--emerald);flex:none;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(36,200,117,.45)}50%{box-shadow:0 0 0 7px rgba(36,200,117,0)}}
+
+  /* agora */
+  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;align-items:stretch}
+  .now{
+    background:var(--hero-bg);color:var(--hero-ink);border-radius:26px;
+    padding:clamp(24px,4.5vw,44px);box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .now::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;
+    border:44px solid rgba(185,237,199,.14);pointer-events:none}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(185,237,199,.16);
+    color:var(--mint);border:1px solid rgba(185,237,199,.35);border-radius:999px;
+    padding:6px 14px;font-size:.83rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .now h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.2rem,6vw,3.6rem);
+    line-height:1.04;margin:18px 0 10px;letter-spacing:-.01em;max-width:12ch}
+  .now p{color:var(--hero-muted);font-size:1.06rem;margin:0;max-width:46ch}
+  .now p strong{color:var(--hero-ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:1}
+  .meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;padding:8px 12px;font-size:.9rem}
+  .meta b{font-family:"JetBrains Mono",monospace;font-weight:600}
+  .progress{margin-top:26px;position:relative;z-index:1}
+  .progress-track{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--mint));transition:width .8s ease}
+  .progress-label{display:flex;justify-content:space-between;gap:12px;margin-top:8px;
+    font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--hero-muted)}
+
+  /* linha do dia */
+  .today{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+  .today h2,.section h2{font-family:"Space Grotesk",sans-serif;font-size:1.35rem;margin:0 0 4px}
+  .today .sub,.section .sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .block{display:grid;grid-template-columns:116px 1fr auto;gap:12px;align-items:center;
+    padding:12px 14px;border-radius:16px;border:1px solid transparent}
+  .block .time{font-family:"JetBrains Mono",monospace;font-size:.83rem;color:var(--muted);white-space:nowrap}
+  .block .name{font-weight:600}
+  .block .detail{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+  .block .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+  .block.is-now{background:var(--chip-bg);border-color:var(--emerald)}
+  .block.is-now .tag{background:var(--emerald);color:#06281A}
+  .block.is-done{opacity:.55}
+  .block.is-done .name{text-decoration:line-through;text-decoration-thickness:1px}
+
+  .section{margin-top:34px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .card h3{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card .big{font-family:"JetBrains Mono",monospace;font-size:1.25rem;font-weight:600;color:var(--ink);display:block;margin-bottom:6px}
+
+  .frentes{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+  .frentes span{background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;
+    padding:9px 15px;font-weight:600;font-size:.92rem}
+
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .day{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center}
+  .day .dow{font-family:"Space Grotesk",sans-serif;font-weight:700}
+  .day .what{color:var(--muted);font-size:.82rem;margin-top:6px;line-height:1.45}
+  .day.is-today{border-color:var(--emerald);background:var(--chip-bg)}
+  .day.is-today .what{color:var(--chip-ink)}
+
+  /* ferramentas do dono */
+  details.owner{margin-top:38px;background:var(--surface);border:1px dashed var(--line);border-radius:22px;padding:6px 22px 22px}
+  details.owner summary{cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:1.05rem;padding:16px 0 6px;min-height:44px;list-style-position:outside}
+  .owner p{color:var(--muted);font-size:.94rem}
+  .owner h3{font-size:.95rem;margin:20px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem}
+  .chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .btn{border:none;border-radius:14px;padding:12px 20px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+  .btn.secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .feedback{min-height:1.5em;font-size:.92rem;color:var(--muted);margin-top:10px}
+  .feedback strong{color:var(--ink)}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;color:var(--muted);font-size:.92rem}
+  footer a{font-weight:600;padding:6px 0;display:inline-block}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .week{grid-template-columns:repeat(2,1fr)}
+    .day:last-child{grid-column:span 2}
+  }
+  /* abas pública / privada */
+  .tabs{display:flex;gap:8px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:999px;padding:5px;width:fit-content;max-width:100%;margin-bottom:18px}
+  .tabs button{border:none;background:transparent;color:var(--muted);border-radius:999px;
+    padding:9px 20px;font-weight:700;font-size:.95rem;min-height:42px}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+  /* agenda privada */
+  .private-head{background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(22px,4vw,36px);box-shadow:var(--shadow)}
+  .private-head h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 8px;line-height:1.1}
+  .private-head p{color:var(--muted);margin:0;max-width:62ch}
+  .private-blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+  .pblock{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
+  .pblock.is-now{border-color:var(--emerald)}
+  .pblock-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  .pblock-head h2{font-family:"Space Grotesk",sans-serif;font-size:1.12rem;margin:0}
+  .pblock-head .time{font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--muted)}
+  .pblock .hint{color:var(--muted);font-size:.9rem;margin:4px 0 12px}
+  .task-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+  .task-list:empty{margin:0}
+  .task{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:6px 8px 6px 14px}
+  .task .label{flex:1;overflow-wrap:anywhere}
+  .task.done .label{text-decoration:line-through;color:var(--muted)}
+  .task button{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:10px;min-width:42px;padding:6px 10px;font-weight:700}
+  .task button.done-btn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#06281A}
+  .add-row{display:flex;gap:9px;min-width:0}
+  .add-row input{flex:1 1 auto;width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:44px}
+  .add-row button{border:none;border-radius:14px;padding:11px 18px;font-weight:700;
+    background:var(--accent);color:var(--accent-ink)}
+  .empty-note{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+
+  @media (max-width:480px){
+    .wrap{padding:14px 12px 48px}
+    .block{grid-template-columns:1fr auto;gap:4px 10px;padding:12px}
+    .block .time{grid-column:1/-1}
+    .block .tag{justify-self:end}
+    .now h1{font-size:2.15rem}
+    .tabs{width:100%}
+    .tabs button{flex:1;padding:9px 8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">ITALO ANTONIO <span>· agenda pública</span></div>
+    <div class="clock"><span class="pulse" aria-hidden="true"></span>
+      <span id="dateLabel">—</span> · <strong id="clock">--:--</strong> <span>(Brasília)</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tipo de agenda">
+    <button type="button" role="tab" id="tabPublic" aria-selected="true">Agenda pública</button>
+    <button type="button" role="tab" id="tabPrivate" aria-selected="false">Agenda privada</button>
+  </nav>
+
+  <main id="publicView">
+    <section class="hero" aria-label="O que o Italo está fazendo agora">
+      <div class="now">
+        <span class="status-pill" id="availability">Agora</span>
+        <h1 id="nowTitle">Carregando…</h1>
+        <p id="nowDesc">Lendo o horário de Brasília para mostrar o bloco atual do dia.</p>
+        <div class="meta">
+          <span>Bloco <b id="nowRange">—</b></span>
+          <span id="remainingWrap">Faltam <b id="remaining">—</b></span>
+          <span>Depois: <b id="nextBlock">—</b></span>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label"><span id="progressStart">—</span><span id="progressPct"></span><span id="progressEnd">—</span></div>
+        </div>
+      </div>
+
+      <div class="today">
+        <h2>Hoje</h2>
+        <p class="sub" id="todaySub">Rotina de segunda a sexta.</p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Frentes atendidas no trabalho">
+      <h2>No trabalho, o foco gira entre</h2>
+      <p class="sub">Demandas de ERP (Sankhya) de quem usa o sistema todos os dias — o foco exato muda conforme a fila do dia.</p>
+      <div class="frentes">
+        <span>Financeiro</span><span>Fiscal</span><span>Vendas</span><span>Compras</span>
+        <span>Recebimento e pagamento</span><span>Relatórios e BI</span>
+        <span>Suporte a usuários</span><span>Automação e integrações</span>
+      </div>
+    </section>
+
+    <section class="section" aria-label="A semana">
+      <h2>A semana</h2>
+      <p class="sub">Trabalho e faculdade de segunda a sexta. ITAVEM e conteúdo entram sem horário fixo.</p>
+      <div class="week" id="week"></div>
+    </section>
+
+    <section class="section" aria-label="Quando falar comigo">
+      <h2>Quando falar comigo</h2>
+      <p class="sub">Sem mistério: estes são os momentos em que a resposta tende a ser rápida — ou lenta.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="big">11:30 – 13:06</span>
+          <h3>Intervalo do almoço</h3>
+          <p>Melhor janela em dia útil, junto com o fim da tarde, das 17:30 às 19:00, antes da faculdade.</p>
+        </article>
+        <article class="card">
+          <span class="big">07:30 – 17:30</span>
+          <h3>Horário de trabalho</h3>
+          <p>Estou em demandas do ERP. Mensagem chega, mas a resposta espera a fila andar — urgente de verdade, liga.</p>
+        </article>
+        <article class="card">
+          <span class="big">22:30 – 07:30</span>
+          <h3>Fora de expediente</h3>
+          <p>Depois da faculdade o dia fecha. O que chegar nesse período é lido no próximo bloco útil.</p>
+        </article>
+      </div>
+    </section>
+
+    <details class="owner">
+      <summary>Para o Italo: foco do momento, prévia e código para o site</summary>
+      <p>A página acima é a vitrine pública — só blocos gerais, sem tarefa, local exato ou compromisso pessoal.
+         O detalhe real vai na aba <strong>Agenda privada</strong>, que não salva nem publica nada.</p>
+
+      <h3>1 · Foco atual no trabalho</h3>
+      <p>Escolha a frente que você está atendendo agora; ela entra no status e no texto copiado. Vale nesta tela — para publicar, copie abaixo.</p>
+      <div class="chips" id="focusChips" role="group" aria-label="Foco atual no trabalho"></div>
+
+      <h3>2 · Pré-visualizar outro momento</h3>
+      <div class="chips" id="previewChips" role="group" aria-label="Pré-visualizar outro momento do dia"></div>
+
+      <h3>3 · Levar para o italoantonio.com.br</h3>
+      <p>Copie o status em texto para colar onde quiser, ou o bloco pronto para colar no site — ele se atualiza sozinho pelo horário de Brasília.</p>
+      <div class="actions">
+        <button class="btn" id="copyStatus" type="button">Copiar status em texto</button>
+        <button class="btn secondary" id="copyEmbed" type="button">Copiar bloco para o site</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </details>
+  </main>
+
+  <section id="privateView" hidden aria-label="Agenda privada do dia">
+    <div class="private-head">
+      <h1>O que eu realmente tenho para fazer</h1>
+      <p>Monte o dia bloco a bloco, com a tarefa de verdade — demanda, matéria, prazo.
+         <strong>Nada aqui é salvo nem publicado:</strong> fica só nesta tela e some ao fechar.
+         Para guardar, copie ou baixe a lista no fim.</p>
+      <div class="actions" style="margin-top:18px">
+        <button class="btn" id="copyPrivate" type="button">Copiar meu dia</button>
+        <button class="btn secondary" id="downloadPrivate" type="button">Baixar .txt</button>
+      </div>
+      <p class="feedback" id="privateFeedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="private-blocks" id="privateBlocks"></div>
+  </section>
+
+  <footer>
+    <span>Italo Antonio Costa Felisbino · Patrocínio/MG</span>
+    <span>
+      <a href="https://italoantonio.com.br" target="_blank" rel="noopener">italoantonio.com.br</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/italo-ti/" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TZ = "America/Sao_Paulo";
+
+  var FOCUSES = [
+    {id:"geral",      label:"Demandas do ERP",        phrase:"demandas do ERP"},
+    {id:"financeiro", label:"Financeiro",             phrase:"demandas financeiras"},
+    {id:"fiscal",     label:"Fiscal",                 phrase:"demandas fiscais"},
+    {id:"vendas",     label:"Vendas",                 phrase:"demandas de vendas"},
+    {id:"compras",    label:"Compras",                phrase:"demandas de compras"},
+    {id:"recebimento",label:"Recebimento e pagamento",phrase:"recebimento e pagamento"},
+    {id:"bi",         label:"Relatórios e BI",        phrase:"relatórios e BI"},
+    {id:"suporte",    label:"Suporte a usuários",     phrase:"suporte a usuários"},
+    {id:"automacao",  label:"Automação e integrações",phrase:"automação e integrações"}
+  ];
+  var focus = FOCUSES[0];
+  var preview = null; // {minutes, weekend, label}
+
+  function block(start,end,kind,title,detail,desc,availability){
+    return {start:start,end:end,kind:kind,title:title,detail:detail,desc:desc,availability:availability};
+  }
+  function weekdayBlocks(){
+    return [
+      block(0,    450, "off",    "Fora de expediente", "Até as 07:30",
+        "Sem compromisso público neste horário. Mensagens ficam para o próximo bloco útil.", "Não perturbe"),
+      block(450,  690, "work",   "No trabalho", "ERP · turno da manhã",
+        "Analista de TI e Sistemas (ERP), com foco em <strong>" + focus.phrase + "</strong>.", "Resposta lenta"),
+      block(690,  786, "break",  "Intervalo", "Almoço e pausa",
+        "Pausa entre os dois turnos de trabalho. Boa janela para mensagens rápidas.", "Melhor janela"),
+      block(786,  1050,"work",   "No trabalho", "ERP · turno da tarde",
+        "Analista de TI e Sistemas (ERP), com foco em <strong>" + focus.phrase + "</strong>.", "Resposta lenta"),
+      block(1050, 1140,"gap",    "Entre trabalho e faculdade", "Transição do dia",
+        "Vida pessoal, deslocamento e projetos como o ITAVEM. Respondo quando consigo, antes da aula.", "Melhor janela"),
+      block(1140, 1350,"study",  "Na faculdade", "ADS · IFTM Campus Patrocínio",
+        "Aula de Análise e Desenvolvimento de Sistemas até as 22:30. Celular no silencioso.", "Indisponível"),
+      block(1350, 1440,"off",    "Fora de expediente", "A partir das 22:30",
+        "O dia fechou depois da faculdade. O que chegar agora é lido no próximo bloco útil.", "Não perturbe")
+    ];
+  }
+  function weekendBlocks(isSaturday){
+    return [
+      block(0,    450, "off",    "Fora de expediente", "Até as 07:30",
+        "Sem compromisso público neste horário. Mensagens ficam para mais tarde.", "Não perturbe"),
+      block(450,  1350,"free",   "Fim de semana", isSaturday ? "ITAVEM, conteúdo e descanso · live às 16:20" : "ITAVEM, projetos e descanso",
+        "Sem expediente fixo: ITAVEM, conteúdo e descanso, sem horário público garantido." +
+        (isSaturday ? " Sábado tem a live <strong>“IA da semana” às 16:20</strong>." : ""), "Sem garantia"),
+      block(1350, 1440,"off",    "Fora de expediente", "A partir das 22:30",
+        "Sem compromisso público neste horário. Mensagens ficam para o próximo bloco útil.", "Não perturbe")
+    ];
+  }
+
+  function fmt(min){
+    var h = Math.floor(min/60)%24, m = min%60;
+    return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  }
+  function remainingText(min){
+    if(min<=0) return "agora";
+    var h=Math.floor(min/60), m=min%60;
+    if(h===0) return m+" min";
+    return h+"h"+(m?(" "+(m<10?"0":"")+m+"min"):"");
+  }
+
+  function nowInSP(){
+    var parts = new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date());
+    var map={}; parts.forEach(function(p){map[p.type]=p.value;});
+    var dowMap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var hour=parseInt(map.hour,10)%24;
+    return {dow:dowMap[map.weekday], minutes:hour*60+parseInt(map.minute,10),
+            seconds:parseInt(map.second,10), hour:hour, minute:parseInt(map.minute,10)};
+  }
+
+  var els = {};
+  ["dateLabel","clock","availability","nowTitle","nowDesc","nowRange","remaining","nextBlock",
+   "progressFill","progressStart","progressEnd","progressPct","timeline","todaySub","week","feedback"]
+   .forEach(function(id){ els[id]=document.getElementById(id); });
+
+  var DOW_LABELS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+  var DOW_SHORT=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+
+  function currentState(){
+    var real = nowInSP();
+    var dow = real.dow, minutes = real.minutes;
+    if(preview){
+      minutes = preview.minutes;
+      dow = preview.weekend ? 6 : 3; // quarta como dia útil de exemplo
+    }
+    var weekend = (dow===0||dow===6);
+    var blocks = weekend ? weekendBlocks(dow===6) : weekdayBlocks();
+    var idx = 0;
+    for(var i=0;i<blocks.length;i++){ if(minutes>=blocks[i].start && minutes<blocks[i].end){ idx=i; break; } }
+    return {real:real,dow:dow,minutes:minutes,weekend:weekend,blocks:blocks,idx:idx,cur:blocks[idx]};
+  }
+
+  function render(){
+    var s = currentState();
+    var cur = s.cur;
+    var next = s.blocks[(s.idx+1)%s.blocks.length];
+
+    var dateStr = new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(new Date());
+    els.dateLabel.textContent = preview ? ("Prévia · "+preview.label) : dateStr;
+    els.clock.textContent = preview ? fmt(s.minutes) : fmt(s.real.hour*60+s.real.minute);
+
+    els.availability.textContent = "Agora · " + cur.availability;
+    els.nowTitle.textContent = cur.title;
+    els.nowDesc.innerHTML = cur.desc;
+    els.nowRange.textContent = fmt(cur.start)+" – "+fmt(cur.end);
+    els.remaining.textContent = remainingText(cur.end - s.minutes);
+    els.nextBlock.textContent = next.title+" às "+fmt(next.start);
+
+    var pct = Math.min(100,Math.max(0,((s.minutes-cur.start)/(cur.end-cur.start))*100));
+    els.progressFill.style.width = pct.toFixed(1)+"%";
+    els.progressStart.textContent = fmt(cur.start);
+    els.progressEnd.textContent = fmt(cur.end);
+    els.progressPct.textContent = Math.round(pct)+"% do bloco";
+
+    els.todaySub.textContent = s.weekend
+      ? "Fim de semana: sem expediente fixo."
+      : "Rotina de segunda a sexta — trabalho, intervalo, faculdade.";
+
+    els.timeline.innerHTML = s.blocks.map(function(b,i){
+      var cls = i===s.idx ? "is-now" : (i<s.idx ? "is-done" : "");
+      var tag = i===s.idx ? "Agora" : (i<s.idx ? "Passou" : "Depois");
+      return '<li class="block '+cls+'">'+
+        '<span class="time">'+fmt(b.start)+' – '+fmt(b.end)+'</span>'+
+        '<span><span class="name">'+b.title+'</span><span class="detail">'+b.detail+'</span></span>'+
+        '<span class="tag">'+tag+'</span></li>';
+    }).join("");
+
+    var order=[1,2,3,4,5,6,0];
+    els.week.innerHTML = order.map(function(d){
+      var what = d===6 ? "Livre · live<br>16:20" : d===0 ? "Livre" :
+        "Trabalho<br>07:30–17:30<br>ADS 19:00–22:30";
+      return '<div class="day'+(d===s.dow?" is-today":"")+'">'+
+        '<div class="dow">'+DOW_SHORT[d]+'</div><div class="what">'+what+'</div></div>';
+    }).join("");
+  }
+
+  /* foco */
+  var focusWrap=document.getElementById("focusChips");
+  FOCUSES.forEach(function(f){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=f.label;
+    b.setAttribute("aria-pressed", f===focus ? "true":"false");
+    b.addEventListener("click",function(){
+      focus=f;
+      Array.prototype.forEach.call(focusWrap.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      render();
+      els.feedback.innerHTML="Foco definido: <strong>"+f.label+"</strong>. Copie o status ou o bloco para publicar.";
+    });
+    focusWrap.appendChild(b);
+  });
+
+  /* prévia */
+  var PREVIEWS=[
+    {label:"Agora (ao vivo)", value:null},
+    {label:"Manhã no trabalho", minutes:600, weekend:false},
+    {label:"Intervalo", minutes:720, weekend:false},
+    {label:"Tarde no trabalho", minutes:900, weekend:false},
+    {label:"Faculdade", minutes:1200, weekend:false},
+    {label:"Fora de expediente", minutes:1380, weekend:false},
+    {label:"Sábado", minutes:600, weekend:true}
+  ];
+  var previewWrap=document.getElementById("previewChips");
+  PREVIEWS.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=p.label;
+    b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    b.addEventListener("click",function(){
+      preview = p.value===null ? null : p;
+      Array.prototype.forEach.call(previewWrap.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    previewWrap.appendChild(b);
+  });
+
+  /* copiar */
+  function copyText(text, okMsg){
+    function done(){ els.feedback.innerHTML=okMsg; }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ els.feedback.textContent="Não consegui copiar automaticamente — selecione e copie manualmente."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  document.getElementById("copyStatus").addEventListener("click",function(){
+    var s=currentState(), cur=s.cur;
+    var next=s.blocks[(s.idx+1)%s.blocks.length];
+    var when=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,day:"2-digit",month:"2-digit",
+      hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    var detail = cur.kind==="work" ? " — foco em "+focus.phrase : "";
+    var text="Agora ("+when+", Brasília): "+cur.title+detail+
+      " ("+fmt(cur.start)+"–"+fmt(cur.end)+"). Depois: "+next.title+" às "+fmt(next.start)+
+      ". Agenda pública: italoantonio.com.br";
+    copyText(text,"<strong>Status copiado.</strong> Cole onde quiser compartilhar.");
+  });
+
+  document.getElementById("copyEmbed").addEventListener("click",function(){
+    var closeScript="<"+"/script>";
+    var code =
+'<!-- Agenda pública do Italo — cole onde quiser no site -->\n'+
+'<div id="agenda-italo" style="font-family:system-ui,sans-serif;border:1px solid #d8ddd2;border-radius:16px;padding:16px 18px;max-width:420px">\n'+
+'  <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4b5750">Italo Antonio · agora</div>\n'+
+'  <div id="agenda-italo-titulo" style="font-size:22px;font-weight:700;margin:4px 0">Carregando…</div>\n'+
+'  <div id="agenda-italo-detalhe" style="color:#4b5750;font-size:14px"></div>\n'+
+'</div>\n'+
+'<script>\n'+
+'(function(){\n'+
+'  var foco="'+focus.phrase+'";\n'+
+'  function fmt(m){var h=Math.floor(m/60)%24,n=m%60;return (h<10?"0":"")+h+":"+(n<10?"0":"")+n;}\n'+
+'  function atualizar(){\n'+
+'    var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());\n'+
+'    var map={};p.forEach(function(x){map[x.type]=x.value;});\n'+
+'    var dow={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[map.weekday];\n'+
+'    var min=(parseInt(map.hour,10)%24)*60+parseInt(map.minute,10);\n'+
+'    var fimDeSemana=(dow===0||dow===6);\n'+
+'    var blocos=fimDeSemana?[\n'+
+'      [0,450,"Fora de expediente","Sem compromisso público neste horário."],\n'+
+'      [450,1350,"Fim de semana","ITAVEM, conteúdo e descanso, sem horário fixo."],\n'+
+'      [1350,1440,"Fora de expediente","Sem compromisso público neste horário."]\n'+
+'    ]:[\n'+
+'      [0,450,"Fora de expediente","Sem compromisso público neste horário."],\n'+
+'      [450,690,"No trabalho","ERP — foco em "+foco+"."],\n'+
+'      [690,786,"Intervalo","Pausa entre os turnos. Boa janela para mensagens."],\n'+
+'      [786,1050,"No trabalho","ERP — foco em "+foco+"."],\n'+
+'      [1050,1140,"Entre trabalho e faculdade","Transição do dia; respondo quando consigo."],\n'+
+'      [1140,1350,"Na faculdade","ADS no IFTM, até as 22:30."],\n'+
+'      [1350,1440,"Fora de expediente","O dia fechou depois da faculdade."]\n'+
+'    ];\n'+
+'    for(var i=0;i<blocos.length;i++){\n'+
+'      if(min>=blocos[i][0]&&min<blocos[i][1]){\n'+
+'        document.getElementById("agenda-italo-titulo").textContent=blocos[i][2];\n'+
+'        document.getElementById("agenda-italo-detalhe").textContent=\n'+
+'          fmt(blocos[i][0])+"–"+fmt(blocos[i][1])+" · "+blocos[i][3];\n'+
+'        break;\n'+
+'      }\n'+
+'    }\n'+
+'  }\n'+
+'  atualizar();setInterval(atualizar,60000);\n'+
+'})();\n'+
+closeScript;
+    copyText(code,"<strong>Bloco copiado.</strong> Cole no HTML do italoantonio.com.br — ele mostra o status ao vivo, com o foco “"+focus.label+"”.");
+  });
+
+  /* abas */
+  var tabPublic=document.getElementById("tabPublic"),
+      tabPrivate=document.getElementById("tabPrivate"),
+      publicView=document.getElementById("publicView"),
+      privateView=document.getElementById("privateView");
+  function showView(privateMode){
+    publicView.hidden=privateMode;
+    privateView.hidden=!privateMode;
+    tabPublic.setAttribute("aria-selected", privateMode?"false":"true");
+    tabPrivate.setAttribute("aria-selected", privateMode?"true":"false");
+    if(privateMode) renderPrivate();
+  }
+  tabPublic.addEventListener("click",function(){showView(false);});
+  tabPrivate.addEventListener("click",function(){showView(true);});
+
+  /* agenda privada — só nesta tela, sem salvar */
+  var PRIVATE_BLOCKS=[
+    {start:450, end:690,  title:"Trabalho — manhã", hint:"Demandas do ERP: financeiro, fiscal e a fila que chegar.", placeholder:"Ex.: fechar a demanda fiscal pendente"},
+    {start:690, end:786,  title:"Intervalo", hint:"Almoço e o que couber na pausa.", placeholder:"Ex.: responder mensagens"},
+    {start:786, end:1050, title:"Trabalho — tarde", hint:"Continuação das demandas e entregas do dia.", placeholder:"Ex.: publicar o relatório de BI"},
+    {start:1050,end:1140, title:"Transição e ITAVEM", hint:"Sem horário fixo: projeto, conteúdo ou descanso antes da aula.", placeholder:"Ex.: avançar o ITAVEM por 30 min"},
+    {start:1140,end:1350, title:"Faculdade — ADS", hint:"Aula, prova ou trabalho para entregar.", placeholder:"Ex.: entregar a atividade da matéria"},
+    {start:1350,end:1440, title:"Fora de expediente", hint:"Fechar o dia e deixar o amanhã encaminhado.", placeholder:"Ex.: listar as 3 prioridades de amanhã"}
+  ];
+  var privateTasks=PRIVATE_BLOCKS.map(function(){return [];});
+  var privateWrap=document.getElementById("privateBlocks");
+  var privateFeedback=document.getElementById("privateFeedback");
+
+  function escapeHtml(t){
+    return t.replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function renderPrivate(){
+    var s=currentState();
+    privateWrap.innerHTML="";
+    PRIVATE_BLOCKS.forEach(function(b,bi){
+      var isNow = !s.weekend && s.minutes>=b.start && s.minutes<b.end;
+      var card=document.createElement("article");
+      card.className="pblock"+(isNow?" is-now":"");
+      var tasksHtml = privateTasks[bi].length
+        ? '<ul class="task-list">'+privateTasks[bi].map(function(t,ti){
+            return '<li class="task'+(t.done?" done":"")+'">'+
+              '<span class="label">'+escapeHtml(t.text)+'</span>'+
+              '<button type="button" class="done-btn" data-act="done" data-block="'+bi+'" data-task="'+ti+
+                '" aria-pressed="'+(t.done?"true":"false")+'" aria-label="Marcar como feita: '+escapeHtml(t.text)+'">✓</button>'+
+              '<button type="button" data-act="remove" data-block="'+bi+'" data-task="'+ti+
+                '" aria-label="Remover: '+escapeHtml(t.text)+'">×</button></li>';
+          }).join("")+"</ul>"
+        : '<p class="empty-note">Nenhuma tarefa neste bloco ainda.</p>';
+      card.innerHTML=
+        '<div class="pblock-head"><h2>'+b.title+(isNow?' <span class="tag" style="background:var(--emerald);color:#06281A;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px">Agora</span>':"")+'</h2>'+
+        '<span class="time">'+fmt(b.start)+" – "+fmt(b.end)+'</span></div>'+
+        '<p class="hint">'+b.hint+'</p>'+tasksHtml+
+        '<form class="add-row" data-block="'+bi+'">'+
+          '<label class="sr-only" for="task-input-'+bi+'">Nova tarefa em '+b.title+'</label>'+
+          '<input id="task-input-'+bi+'" type="text" placeholder="'+b.placeholder+'" autocomplete="off" />'+
+          '<button type="submit">Adicionar</button>'+
+        '</form>';
+      privateWrap.appendChild(card);
+    });
+    Array.prototype.forEach.call(privateWrap.querySelectorAll("form.add-row"),function(form){
+      form.addEventListener("submit",function(ev){
+        ev.preventDefault();
+        var bi=parseInt(form.getAttribute("data-block"),10);
+        var input=form.querySelector("input");
+        var text=input.value.trim();
+        if(!text) return;
+        privateTasks[bi].push({text:text,done:false});
+        renderPrivate();
+        var next=document.getElementById("task-input-"+bi);
+        if(next) next.focus();
+      });
+    });
+    Array.prototype.forEach.call(privateWrap.querySelectorAll("button[data-act]"),function(btn){
+      btn.addEventListener("click",function(){
+        var bi=parseInt(btn.getAttribute("data-block"),10);
+        var ti=parseInt(btn.getAttribute("data-task"),10);
+        if(btn.getAttribute("data-act")==="done") privateTasks[bi][ti].done=!privateTasks[bi][ti].done;
+        else privateTasks[bi].splice(ti,1);
+        renderPrivate();
+      });
+    });
+  }
+  function privateText(){
+    var dateStr=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(new Date());
+    var lines=["Agenda privada — "+dateStr,""];
+    PRIVATE_BLOCKS.forEach(function(b,bi){
+      lines.push(fmt(b.start)+"–"+fmt(b.end)+"  "+b.title);
+      if(privateTasks[bi].length){
+        privateTasks[bi].forEach(function(t){ lines.push("  ["+(t.done?"x":" ")+"] "+t.text); });
+      } else lines.push("  (sem tarefas)");
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+  document.getElementById("copyPrivate").addEventListener("click",function(){
+    var text=privateText();
+    function done(){ privateFeedback.innerHTML="<strong>Dia copiado.</strong> Cole onde você guarda suas coisas."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){
+        privateFeedback.textContent="Não consegui copiar — use o botão de baixar.";
+      });
+    } else privateFeedback.textContent="Cópia indisponível aqui — use o botão de baixar.";
+  });
+  document.getElementById("downloadPrivate").addEventListener("click",function(){
+    var blob=new Blob([privateText()],{type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="agenda-privada.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    privateFeedback.innerHTML="<strong>Arquivo baixado.</strong> Guarde onde quiser — aqui nada fica salvo.";
+  });
+
+  render();
+  setInterval(render, 20000);
+})();
+</script>
+</body>
+</html>
