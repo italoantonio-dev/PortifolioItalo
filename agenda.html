@@ -684,7 +684,7 @@ closeScript;
   /* Foco ao vivo do WordPress (painel privado na VPS). Só rótulo genérico;
      se cair, a página segue com o foco padrão pela rotina. */
   function syncFocusFromWordPress(){
-    fetch("https://wp.italoantonio.com.br/?rest_route=/itavem/v1/agenda", {cache:"no-store"})
+    fetch("https://wp.italoantonio.com.br/wp-json/itavem/v1/agenda", {cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         if(!d || !d.focus) return;
