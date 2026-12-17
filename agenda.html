@@ -680,6 +680,22 @@ closeScript;
 
   render();
   setInterval(render, 20000);
+
+  /* Foco ao vivo do WordPress (painel privado na VPS). Só rótulo genérico;
+     se cair, a página segue com o foco padrão pela rotina. */
+  function syncFocusFromWordPress(){
+    fetch("https://wp.italoantonio.com.br/?rest_route=/itavem/v1/agenda", {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.focus) return;
+        var phrase = String(d.focus).toLowerCase();
+        var match = FOCUSES.filter(function(f){ return f.phrase === phrase; })[0];
+        if(match && match !== focus){ focus = match; render(); }
+      })
+      .catch(function(){});
+  }
+  syncFocusFromWordPress();
+  setInterval(syncFocusFromWordPress, 120000);
 })();
 </script>
 </body>
